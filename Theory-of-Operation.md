@@ -10,7 +10,7 @@ There is an agent thread running that services the byte streams from all threads
 
 If a thread's thread-local buffered byte steam is full, that thread waits until it has sufficient space to write its trace.
 
-### Trace schema
+### Trace Schema
 - Store traces: `{ <index> <remaining length> 0x1 <location> <type> <value>`.
 - Method traces: `{ <index> <remaining length> 0x2 <location> (<type> <value>)+`.
 - `<index>` is an eight-byte unsigned integer denoting the index of the trace relative to all other traces.
