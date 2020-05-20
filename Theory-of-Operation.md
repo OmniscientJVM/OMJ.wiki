@@ -1,14 +1,21 @@
-The agent instruments the classes the JVM loads using Java's instrumentation API. Stores and method calls are traced in this manner:
-- Each thread has two thread-local buffered byte streams. One for tracing stores and one for tracing method calls.
-- Store traces follow the format `{ <index> 0x1 <location> <type> <value>`. Method traces follow the format `{ <index> 0x2 <location> (<type> <value>)+`.
-  - `<index>` is an eight-byte unsigned integer denoting the index of the trace relative to all other traces.
-  - `<location>` is a null-terminated string of the format `<fully qualified class name> : <line number>`.
-  - `<type>` is a single byte type descriptor and is one of `B, C, D, F, I, J, L, S, Z` in accordance with JVM spec section 4.3.2 with the following changes:
-    - The reference descriptor is shortened to `L`.
-    - Arrays of any dimension are treated as references.
-  - `<value>` is the value that was stored or the value of the method argument. It has a variable length that must be calculated from the `<type>`. For primitives, this is simply the value of the primitive. For objects, this is a null-terminated string containing the class name and `System.identityHashCode` of the object (e.g., `java.lang.String@604ed9f0`).
-- When a trace is recorded, a static atomic integer is incremented to keep track of the order between traces.
-- There is an agent thread running that services the byte streams from all threads.
-  - This thread has a buffered output stream that writes to a file.
-  - This thread is responsible for writing the traces from each thread's byte streams into its buffered output stream in order.
-- If a thread's thread-local buffered byte steam is full, that thread waits until it has sufficient space to write its trace.
+## Tracing Stores and Method Calls
+
+Each thread has two thread-local buffered byte streams. One for tracing stores and one for tracing method calls.
+
+When a trace is recorded, a static atomic integer is incremented to keep track of the order between traces. That becomes the value of the trace's `<index>`.
+
+There is an agent thread running that services the byte streams from all threads.
+  - This thread has a buffered output stream that writes to a file. In the future, it might be worth memory-mapping this file to better handle large file sizes.
+  - This thread is responsible for writing the traces from each thread's byte streams into its buffered output stream _in order_ (order being dictated by the value of the trace's `<index>`).
+
+If a thread's thread-local buffered byte steam is full, that thread waits until it has sufficient space to write its trace.
+
+### Trace schema
+- Store traces: `{ <index> 0x1 <location> <type> <value>`.
+- Method traces: `{ <index> 0x2 <location> (<type> <value>)+`.
+- `<index>` is an eight-byte unsigned integer denoting the index of the trace relative to all other traces.
+- `<location>` is a null-terminated string of the format `<fully qualified class name> : <line number>`.
+- `<type>` is a single byte type descriptor and is one of `B, C, D, F, I, J, L, S, Z` in accordance with JVM spec section 4.3.2 with the following changes:
+  - The reference descriptor is shortened to `L`.
+  - Arrays of any dimension are treated as references.
+- `<value>` is the value that was stored or the value of the method argument. It has a variable length that must be calculated from the `<type>`. For primitives, this is simply the value of the primitive. For objects, this is a null-terminated string containing the class name and `System.identityHashCode` of the object (e.g., `java.lang.String@604ed9f0`).
