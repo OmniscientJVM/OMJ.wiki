@@ -18,3 +18,12 @@ If a thread's thread-local buffered byte steam is full, that thread waits until 
   - The reference descriptor is shortened to `L`.
   - Arrays of any dimension are treated as references.
 - `<value>` is the value that was stored or the value of the method argument. It has a variable length that must be calculated from the `<type>`. For primitives, this is simply the value of the primitive. For objects, this is a null-terminated string containing the class name and `System.identityHashCode` of the object (e.g., `java.lang.String@604ed9f0`).
+  - The length of a `byte` (`B`) is `1` byte.
+  - The length of a `char` (`C`) is `2` bytes.
+  - The length of a `double` (`D`) is `8` bytes.
+  - The length of a `float` (`F`) is `4` bytes.
+  - The length of an `int` (`I`) is `4` bytes.
+  - The length of a `long` (`J`) is `8` bytes.
+  - The length of a `reference` (`L`) is the length of its null-terminated string plus a `4` byte `int`.
+  - The length of a `short` (`S`) is `2` bytes.
+  - The length of a `boolean` (`Z`) is `1` byte.
