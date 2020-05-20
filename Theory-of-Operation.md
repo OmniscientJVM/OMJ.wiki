@@ -11,9 +11,10 @@ There is an agent thread running that services the byte streams from all threads
 If a thread's thread-local buffered byte steam is full, that thread waits until it has sufficient space to write its trace.
 
 ### Trace schema
-- Store traces: `{ <index> 0x1 <location> <type> <value>`.
-- Method traces: `{ <index> 0x2 <location> (<type> <value>)+`.
+- Store traces: `{ <index> <remaining length> 0x1 <location> <type> <value>`.
+- Method traces: `{ <index> <remaining length> 0x2 <location> (<type> <value>)+`.
 - `<index>` is an eight-byte unsigned integer denoting the index of the trace relative to all other traces.
+- `<remaining length>` is a four-byte unsigned integer that specifies the number of bytes remaining in the trace. This value exists to make parsing simpler; rather than having to sequentially parse the rest of the variable-length trace, the parser only has to parse this value to know how big the trace is.
 - `<location>` is a null-terminated string of the format `<fully qualified class name> : <line number>`.
 - `<type>` is a single byte type descriptor and is one of `B, C, D, F, I, J, L, S, Z` in accordance with JVM spec section 4.3.2 with the following changes:
   - The reference descriptor is shortened to `L`.
