@@ -17,7 +17,7 @@ If a thread's thread-local buffered byte steam is full, that thread waits until 
 - `<type>` is a single byte type descriptor and is one of `B, C, D, F, I, J, L, S, Z` in accordance with JVM spec section 4.3.2 with the following changes:
   - The reference descriptor is shortened to `L`.
   - Arrays of any dimension are treated as references.
-- `<value>` is the value that was stored or the value of the method argument. It has a variable length that must be calculated from the `<type>`. For primitives, this is simply the value of the primitive. For objects, this is a null-terminated string containing the class name and `System.identityHashCode` of the object (e.g., `java.lang.String@604ed9f0`).
+- `<value>` is the value that was stored or the value of the method argument. It has a variable length that must be calculated from the `<type>`. For primitives, this is simply the value of the primitive. For objects, this is a null-terminated string containing the class name and a four-byte integer containing the `System.identityHashCode` of the object (e.g., `java.lang.String@604ed9f0`).
   - The length of a `byte` (`B`) is `1` byte.
   - The length of a `char` (`C`) is `2` bytes.
   - The length of a `double` (`D`) is `8` bytes.
