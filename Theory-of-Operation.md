@@ -9,10 +9,10 @@ There is an agent thread running that services the byte stream from all threads.
 If a thread's thread-local buffered byte steam is full, that thread waits until it has sufficient space to write its trace.
 
 ### Trace Schema
-- Store traces: `<index> 0x1 <location> <line number> <type> <value>`.
-- Method traces: `<index> 0x2 <location> <line number> <number of arguments> (<type> <value>)*`. The order of the `<type> <value>` pairs is the same as the order of the method's arguments.
+- Store traces: `<index> 0x1 <class name> <line number> <type> <value>`.
+- Method traces: `<index> 0x2 <class name> <line number> <number of arguments> (<type> <value>)*`. The order of the `<type> <value>` pairs is the same as the order of the method's arguments.
 - `<index>` is an eight-byte unsigned integer denoting the index of the trace relative to all other traces.
-- `<location>` is a null-terminated string containing the fully qualified class name the method or store is inside.
+- `<class name>` is a null-terminated string containing the fully qualified class name the method or store is inside.
 - `<line number>` is a four-byte integer containing the line number of the method call or store.
 - `<number of arguments>` is a single byte that describes the number of `<type> <value>` pairs in the method trace.
 - `<type>` is a single byte type descriptor and is one of `B, C, D, F, I, J, L, S, Z` in accordance with JVM spec section 4.3.2 with the following changes:
