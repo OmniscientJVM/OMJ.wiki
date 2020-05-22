@@ -10,10 +10,11 @@ If a thread's thread-local buffered byte steam is full, that thread waits until 
 
 ### Trace Schema
 - Store traces: `<index> 0x1 <class name> <line number> <type> <value>`.
-- Method traces: `<index> 0x2 <class name> <line number> <number of arguments> (<type> <value>)*`. The order of the `<type> <value>` pairs is the same as the order of the method's arguments.
+- Method traces: `<index> 0x2 <class name> <line number> <method name> <number of arguments> (<type> <value>)*`. The order of the `<type> <value>` pairs is the same as the order of the method's arguments.
 - `<index>` is an eight-byte unsigned integer denoting the index of the trace relative to all other traces.
 - `<class name>` is a null-terminated string containing the fully qualified class name the method or store is inside.
 - `<line number>` is a four-byte integer containing the line number of the method call or store.
+- `<method name>` is a null-terminated string containing the name of the method being called.
 - `<number of arguments>` is a single byte that describes the number of `<type> <value>` pairs in the method trace.
 - `<type>` is a single byte type descriptor and is one of `B, C, D, F, I, J, L, S, Z` in accordance with JVM spec section 4.3.2 with the following changes:
   - The reference descriptor is shortened to `L`.
