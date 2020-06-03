@@ -1,12 +1,8 @@
 ## Tracing Stores and Method Calls
 
-Each thread has a thread-local buffered byte stream for holding traces. When a trace is recorded, a static atomic integer is incremented to keep track of the order between traces. That becomes the value of the trace's `<index>`.
+Each thread has thread-local containers for recording information relevant to a single trace. These must be thread-local because creating a trace is not an atomic operation. Traces are in an invalid state until they are added to the shared, concurrent trace queue. When a trace is created, a shared atomic integer is incremented to record the order of the trace. The value of this integer becomes part of the trace (the `<index>`).
 
-There is an agent thread running that services the byte stream from all threads.
-  - This thread has a buffered output stream that writes to a file. In the future, it might be worth memory-mapping this file to better handle large file sizes.
-  - This thread is responsible for writing the traces from each thread's byte stream into its buffered output stream _in order_ (order being dictated by the value of the trace's `<index>`).
-
-If a thread's thread-local buffered byte steam is full, that thread waits until it has sufficient space to write its trace.
+There is an agent-lib thread running that services the trace queue. This thread has a trace file open that it continuously serialized traces into. All traces that are put into the trace queue are removed by this thread, ordered according to their index, and serialized into the trace file.
 
 ### Trace Schema
 - Store traces: `<index> 0x1 <class name> <line number> <type> <value>`.
