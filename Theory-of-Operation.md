@@ -13,7 +13,7 @@ There is an agent-lib thread running that services the trace queue. This thread 
 - `<method name>` is a null-terminated string containing the name of the method being called.
 - `<is static>` is a single-byte boolean that describes whether the method being called is static.
 - `<number of arguments>` is a single byte that describes the number of `<type> <value>` pairs in the method trace.
-- `<type>` is a single-byte type descriptor and is one of `B, C, D, F, I, J, L, S, Z` in accordance with JVM spec section 4.3.2 with the following changes:
+- `<type>` is a single-byte type descriptor and is one of `B, C, D, F, I, J, L, S, Z` in accordance with JVMS Section 4.3.2 with the following changes:
   - The reference descriptor is shortened to `L`.
   - Arrays of any dimension are treated as references.
 - `<value>` is the value that was stored or the value of the method argument. It has a variable length that must be calculated from the `<type>`. For primitives, this is simply the value of the primitive. For objects that are not strings, this is a null-terminated string containing the class name and a four-byte integer containing the `System.identityHashCode` of the object (e.g., `java.lang.String@604ed9f0`). For strings, this is a four-byte integer specifying the length of the string followed by the bytes of the string. When parsing, the length of the string must be used instead of looking for a null termination because the string value could contain a null byte.
@@ -23,6 +23,6 @@ There is an agent-lib thread running that services the trace queue. This thread 
   - The length of a `float` (`F`) is `4` bytes.
   - The length of an `int` (`I`) is `4` bytes.
   - The length of a `long` (`J`) is `8` bytes.
-  - The length of a `reference` (`L`) is the length of its null-terminated string plus a `4` byte `int`.
+  - The length of a `reference` (`L`) is the length of its null-terminated string plus a `4` byte `int` for its hash code.
   - The length of a `short` (`S`) is `2` bytes.
   - The length of a `boolean` (`Z`) is `1` byte.
