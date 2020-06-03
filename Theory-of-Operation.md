@@ -5,11 +5,12 @@ Each thread has thread-local containers for recording information relevant to a 
 There is an agent-lib thread running that services the trace queue. This thread has a file open that it continuously serialized traces into. All traces that are put into the trace queue are removed by this thread, ordered according to their index, and serialized into the trace file.
 
 ### Trace Schema
-- Store traces: `<index> 0x1 <class name> <line number> <type> <value>`.
+- Store traces: `<index> 0x1 <class name> <line number> <variable name> <type> <value>`.
 - Method traces: `<index> 0x2 <class name> <line number> <method name> <is static> <number of arguments> (<type> <value>)*`. The order of the `<type> <value>` pairs is the same as the order of the method's arguments.
 - `<index>` is an eight-byte unsigned integer denoting the index of the trace relative to all other traces.
 - `<class name>` is a null-terminated string containing the fully qualified class name the method or store is inside.
 - `<line number>` is a four-byte integer containing the line number of the method call or store.
+- `<variable name>` is a null-terminated string containing the name of the variable being stored into.
 - `<method name>` is a null-terminated string containing the name of the method being called.
 - `<is static>` is a single-byte boolean that describes whether the method being called is static.
 - `<number of arguments>` is a single byte that describes the number of `<type> <value>` pairs in the method trace.
