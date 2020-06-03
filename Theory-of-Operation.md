@@ -2,7 +2,7 @@
 
 Each thread has thread-local containers for recording information relevant to a single trace. These must be thread-local because creating a trace is not an atomic operation. Traces are in an invalid state until they are added to the shared, concurrent trace queue. When a trace is created, a shared atomic integer is incremented to record the order of the trace. The value of this integer becomes part of the trace (the `<index>`).
 
-There is an agent-lib thread running that services the trace queue. This thread has a trace file open that it continuously serialized traces into. All traces that are put into the trace queue are removed by this thread, ordered according to their index, and serialized into the trace file.
+There is an agent-lib thread running that services the trace queue. This thread has a file open that it continuously serialized traces into. All traces that are put into the trace queue are removed by this thread, ordered according to their index, and serialized into the trace file.
 
 ### Trace Schema
 - Store traces: `<index> 0x1 <class name> <line number> <type> <value>`.
