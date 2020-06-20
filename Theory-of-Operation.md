@@ -6,7 +6,7 @@ There is an agent-lib thread running that services the trace queue. This thread 
 
 ### Trace Schema
 - Store traces: `<index> 0x1 <class name> <line number> <variable name> <type> <value>`.
-- Array store traces: `<index> 0x3 <class name> <line number> <variable name> <array reference> <array index> <type> <value>`.
+- Array store traces: `<index> 0x3 <class name> <line number> <array reference> <array index> <type> <value>`.
 - Method traces: `<index> 0x2 <class name> <line number> <method name> <is static> <number of arguments> (<type> <value>)*`. The order of the `<type> <value>` pairs is the same as the order of the method's arguments.
 - `<index>` is an eight-byte unsigned integer denoting the index of the trace relative to all other traces.
 - `<class name>` is a null-terminated string containing the fully qualified class name the method or store is inside.
